@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dia Internacional da Mulher — 8 de Março</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --rose:    #c94070;
+      --blush:   #f4b8cc;
+      --cream:   #fdf6ee;
+      --dark:    #1a0a12;
+      --gold:    #d4a04a;
+      --muted:   #7a4a5e;
+      --white:   #ffffff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--dark);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.4;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      position: relative;
+      overflow: hidden;
+      background: var(--dark);
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 20% 50%, #6b1a3a55 0%, transparent 60%),
+        radial-gradient(ellipse 60% 80% at 80% 30%, #c9407044 0%, transparent 55%),
+        radial-gradient(ellipse 50% 50% at 50% 100%, #d4a04a22 0%, transparent 50%);
+    }
+    .petal { position: absolute; opacity: 0; pointer-events: none; }
+    @keyframes floatUp {
+      0%   { transform: translateY(110vh) rotate(0deg) scale(0.6); opacity: 0; }
+      10%  { opacity: 0.5; }
+      90%  { opacity: 0.3; }
+      100% { transform: translateY(-10vh) rotate(360deg) scale(1); opacity: 0; }
+    }
+    .hero-inner {
+      position: relative; z-index: 2;
+      text-align: center;
+      padding: 2rem;
+    }
+    .hero-date {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      font-size: clamp(0.75rem, 1.5vw, 1rem);
+      letter-spacing: 0.4em;
+      color: var(--gold);
+      text-transform: uppercase;
+      opacity: 0;
+      animation: fadeSlideUp 0.8s ease forwards 0.3s;
+    }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: clamp(3.5rem, 10vw, 9rem);
+      line-height: 0.95;
+      color: var(--white);
+      margin: 1rem 0 0.5rem;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--blush);
+      display: block;
+    }
+    .word { display: inline-block; opacity: 0; transform: translateY(60px); }
+    .word-1 { animation: wordIn 0.9s cubic-bezier(.16,1,.3,1) forwards 0.5s; }
+    .word-2 { animation: wordIn 0.9s cubic-bezier(.16,1,.3,1) forwards 0.8s; }
+    .hero-subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+      color: var(--blush);
+      font-style: italic;
+      font-weight: 300;
+      margin-top: 1.5rem;
+      opacity: 0;
+      animation: fadeSlideUp 1s ease forwards 1.2s;
+    }
+    .hero-cta {
+      display: inline-block;
+      margin-top: 2.5rem;
+      padding: 0.85rem 2.4rem;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500;
+      font-size: 0.8rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      text-decoration: none;
+      position: relative;
+      overflow: hidden;
+      opacity: 0;
+      animation: fadeSlideUp 0.8s ease forwards 1.6s;
+      transition: color 0.4s;
+    }
+    .hero-cta::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s cubic-bezier(.16,1,.3,1);
+      z-index: -1;
+    }
+    .hero-cta:hover { color: var(--dark); }
+    .hero-cta:hover::before { transform: scaleX(1); }
+    .scroll-hint {
+      position: absolute;
+      bottom: 2rem; left: 50%;
+      transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+      color: var(--muted);
+      font-size: 0.7rem; letter-spacing: 0.2em;
+      text-transform: uppercase;
+      opacity: 0;
+      animation: fadeSlideUp 0.8s ease forwards 2s;
+    }
+    .scroll-hint span { display: block; width: 1px; height: 40px; background: var(--muted); animation: scrollPulse 2s ease infinite; }
+    @keyframes scrollPulse {
+      0%, 100% { transform: scaleY(1); opacity: 0.4; }
+      50% { transform: scaleY(1.4); opacity: 1; }
+    }
+
+    /* ── MARQUEE ── */
+    .quote-band {
+      background: var(--rose);
+      overflow: hidden;
+      padding: 1.1rem 0;
+      white-space: nowrap;
+    }
+    .quote-track {
+      display: inline-flex; gap: 4rem;
+      animation: marquee 18s linear infinite;
+    }
+    .quote-track span {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-style: italic;
+      color: var(--cream);
+      opacity: 0.9;
+    }
+    .quote-track .dot { color: var(--gold); font-style: normal; }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* ── SECTIONS ── */
+    section { padding: 6rem 2rem; }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .section-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.45em;
+      text-transform: uppercase;
+      color: var(--rose);
+      font-weight: 500;
+      margin-bottom: 1rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      line-height: 1.1;
+      color: var(--dark);
+    }
+    .section-title em { font-style: italic; color: var(--rose); }
+
+    /* ── MANIFESTO ── */
+    .manifesto { background: var(--cream); }
+    .manifesto-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+      margin-top: 4rem;
+    }
+    @media (max-width: 768px) {
+      .manifesto-grid { grid-template-columns: 1fr; gap: 3rem; }
+    }
+    .manifesto-text p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.1rem, 2vw, 1.4rem);
+      line-height: 1.85;
+      color: var(--muted);
+      font-weight: 300;
+      margin-bottom: 1.5rem;
+    }
+    .manifesto-text p strong { font-weight: 600; color: var(--dark); }
+    .manifesto-visual {
+      position: relative;
+      aspect-ratio: 3/4;
+      max-width: 360px;
+    }
+    .manifesto-card {
+      position: absolute;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .manifesto-card-main {
+      inset: 0;
+      background: linear-gradient(145deg, #c94070, #6b1a3a);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .manifesto-card-accent {
+      width: 60%; height: 50%;
+      bottom: -1.5rem; right: -1.5rem;
+      background: var(--gold);
+      opacity: 0.15;
+    }
+    .manifesto-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 8rem;
+      font-weight: 900;
+      color: rgba(255,255,255,0.12);
+      line-height: 1;
+      position: absolute;
+      bottom: 1rem; right: 1rem;
+    }
+    .manifesto-badge {
+      position: absolute;
+      top: -1rem; left: -1rem;
+      width: 90px; height: 90px;
+      background: var(--gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center; justify-content: center;
+      z-index: 2;
+      animation: spin 20s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .flower-icon { width: 120px; height: 120px; }
+
+    /* ── PILLARS ── */
+    .pillars { background: var(--dark); }
+    .pillars .section-title { color: var(--white); }
+    .pillars .section-title em { color: var(--blush); }
+    .pillars-intro {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      color: var(--muted);
+      max-width: 560px;
+      margin-top: 1.5rem;
+      line-height: 1.7;
+    }
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5px;
+      margin-top: 4rem;
+      border: 1.5px solid #2a1020;
+    }
+    .pillar-card {
+      background: #1a0a12;
+      padding: 2.5rem 2rem;
+      border: 1.5px solid #2a1020;
+      position: relative;
+      overflow: hidden;
+      cursor: default;
+      transition: background 0.4s;
+    }
+    .pillar-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 100%; height: 2px;
+      background: var(--rose);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s cubic-bezier(.16,1,.3,1);
+    }
+    .pillar-card:hover { background: #220d18; }
+    .pillar-card:hover::after { transform: scaleX(1); }
+    .pillar-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      font-weight: 900;
+      color: #2d1020;
+      line-height: 1;
+      margin-bottom: 1rem;
+    }
+    .pillar-icon { font-size: 1.8rem; margin-bottom: 1rem; display: block; }
+    .pillar-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.75rem;
+    }
+    .pillar-desc { font-size: 0.9rem; line-height: 1.7; color: #7a5566; }
+
+    /* ── QUOTES ── */
+    .quotes-section { background: var(--blush); }
+    .quotes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+    .quote-card {
+      background: var(--white);
+      padding: 2.5rem 2rem 2rem;
+      position: relative;
+      box-shadow: 0 4px 30px rgba(180,60,100,0.08);
+      transition: transform 0.3s ease, box-shadow 0.3s;
+    }
+    .quote-card:hover { transform: translateY(-6px); box-shadow: 0 12px 40px rgba(180,60,100,0.15); }
+    .quote-mark {
+      font-family: 'Playfair Display', serif;
+      font-size: 5rem;
+      line-height: 0.6;
+      color: var(--blush);
+      margin-bottom: 1rem;
+      display: block;
+    }
+    .quote-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      font-style: italic;
+      line-height: 1.7;
+      color: var(--dark);
+      margin-bottom: 1.5rem;
+    }
+    .quote-author {
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--rose);
+      font-weight: 500;
+      border-top: 1px solid var(--blush);
+      padding-top: 1rem;
+    }
+
+    /* ── STATS ── */
+    .stats { background: var(--cream); }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 3rem;
+      margin-top: 4rem;
+    }
+    .stat-item { text-align: center; }
+    .stat-value {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 900;
+      color: var(--rose);
+      line-height: 1;
+    }
+    .stat-label { font-size: 0.85rem; color: var(--muted); margin-top: 0.5rem; line-height: 1.5; }
+    .stat-line { width: 40px; height: 2px; background: var(--gold); margin: 0.75rem auto 0; }
+
+    /* ── INSPIRE ── */
+    .inspire { background: var(--dark); }
+    .inspire .section-title { color: var(--white); }
+    .inspire .section-title em { color: var(--blush); }
+    .inspire-intro { color: var(--muted); font-size: 1rem; margin-top: 1rem; line-height: 1.7; max-width: 500px; }
+    .names-mosaic {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 3rem;
+    }
+    .name-tag {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1rem, 2.5vw, 1.4rem);
+      font-style: italic;
+      padding: 0.4rem 1rem;
+      border: 1px solid;
+      transition: all 0.3s;
+      cursor: default;
+    }
+    .name-tag:nth-child(odd)  { color: var(--blush); border-color: #3a1828; }
+    .name-tag:nth-child(even) { color: var(--gold);  border-color: #2a1820; }
+    .name-tag:hover { background: var(--rose); color: var(--white); border-color: var(--rose); }
+
+    /* ── MESSAGE ── */
+    .message-section {
+      background: linear-gradient(135deg, var(--rose) 0%, #6b1a3a 100%);
+      text-align: center;
+      padding: 7rem 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .message-section::before {
+      content: '♀';
+      position: absolute;
+      font-size: 40vw;
+      color: rgba(255,255,255,0.04);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      line-height: 1;
+      pointer-events: none;
+    }
+    .msg-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.45em;
+      text-transform: uppercase;
+      color: var(--blush);
+      margin-bottom: 1.5rem;
+    }
+    .msg-title {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: clamp(2.5rem, 7vw, 5.5rem);
+      color: var(--white);
+      line-height: 1.05;
+      max-width: 800px;
+      margin: 0 auto 2rem;
+    }
+    .msg-title em { font-style: italic; color: var(--gold); }
+    .msg-body {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      color: rgba(255,255,255,0.75);
+      max-width: 600px;
+      margin: 0 auto 3rem;
+      line-height: 1.8;
+      font-style: italic;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark);
+      padding: 3rem 2rem;
+      text-align: center;
+      border-top: 1px solid #2a1020;
+    }
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--rose);
+      margin-bottom: 0.5rem;
+    }
+    .footer-sub { font-size: 0.8rem; color: var(--muted); letter-spacing: 0.2em; }
+    .footer-heart { color: var(--rose); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes wordIn {
+      from { opacity: 0; transform: translateY(60px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s cubic-bezier(.16,1,.3,1);
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+  </style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div id="petals"></div>
+  <div class="hero-inner">
+    <p class="hero-date">8 de Março &nbsp;·&nbsp; Dia Internacional da Mulher</p>
+    <h1 class="hero-title">
+      <span class="word word-1">Mulher,</span>
+      <em><span class="word word-2">Potência</span></em>
+    </h1>
+    <p class="hero-subtitle">Celebrando a força, a resistência e a beleza de ser mulher</p>
+    <a href="#manifesto" class="hero-cta">Explorar ↓</a>
+  </div>
+  <div class="scroll-hint"><span></span>Role</div>
+</header>
+
+<!-- MARQUEE -->
+<div class="quote-band" aria-hidden="true">
+  <div class="quote-track">
+    <span>Empoderada <span class="dot">✦</span></span>
+    <span>Resistência <span class="dot">✦</span></span>
+    <span>Igualdade <span class="dot">✦</span></span>
+    <span>Sororidade <span class="dot">✦</span></span>
+    <span>Conquista <span class="dot">✦</span></span>
+    <span>Futuro Feminino <span class="dot">✦</span></span>
+    <span>Força <span class="dot">✦</span></span>
+    <span>Liberdade <span class="dot">✦</span></span>
+    <span>Empoderada <span class="dot">✦</span></span>
+    <span>Resistência <span class="dot">✦</span></span>
+    <span>Igualdade <span class="dot">✦</span></span>
+    <span>Sororidade <span class="dot">✦</span></span>
+    <span>Conquista <span class="dot">✦</span></span>
+    <span>Futuro Feminino <span class="dot">✦</span></span>
+    <span>Força <span class="dot">✦</span></span>
+    <span>Liberdade <span class="dot">✦</span></span>
+  </div>
+</div>
+
+<!-- MANIFESTO -->
+<section class="manifesto" id="manifesto">
+  <div class="container">
+    <p class="section-label reveal">Nossa Mensagem</p>
+    <h2 class="section-title reveal reveal-delay-1">Cada história <em>importa.</em></h2>
+    <div class="manifesto-grid">
+      <div class="manifesto-text reveal reveal-delay-2">
+        <p>Hoje e sempre, celebramos <strong>a mulher em todas as suas formas</strong> — a que luta, a que cuida, a que cria, a que resiste, a que sonha e a que transforma o mundo ao seu redor.</p>
+        <p>O <strong>Dia Internacional da Mulher</strong> não é apenas uma data no calendário. É um chamado à reflexão, à gratidão e, acima de tudo, à ação por um mundo mais justo e igualitário.</p>
+        <p>Que possamos honrar as que vieram antes de nós e abrir caminho para as que virão depois.</p>
+      </div>
+      <div class="manifesto-visual reveal reveal-delay-3">
+        <div class="manifesto-card manifesto-card-main">
+          <svg class="flower-icon" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="60" cy="60" r="12" fill="rgba(255,255,255,0.9)"/>
+            <ellipse cx="60" cy="30" rx="10" ry="20" fill="rgba(255,255,255,0.5)" transform="rotate(0 60 60)"/>
+            <ellipse cx="60" cy="30" rx="10" ry="20" fill="rgba(255,255,255,0.5)" transform="rotate(45 60 60)"/>
+            <ellipse cx="60" cy="30" rx="10" ry="20" fill="rgba(255,255,255,0.5)" transform="rotate(90 60 60)"/>
+            <ellipse cx="60" cy="30" rx="10" ry="20" fill="rgba(255,255,255,0.5)" transform="rotate(135 60 60)"/>
+            <ellipse cx="60" cy="30" rx="10" ry="20" fill="rgba(255,255,255,0.3)" transform="rotate(22.5 60 60)"/>
+            <ellipse cx="60" cy="30" rx="10" ry="20" fill="rgba(255,255,255,0.3)" transform="rotate(67.5 60 60)"/>
+            <ellipse cx="60" cy="30" rx="10" ry="20" fill="rgba(255,255,255,0.3)" transform="rotate(112.5 60 60)"/>
+            <ellipse cx="60" cy="30" rx="10" ry="20" fill="rgba(255,255,255,0.3)" transform="rotate(157.5 60 60)"/>
+          </svg>
+          <div class="manifesto-num">8</div>
+        </div>
+        <div class="manifesto-card manifesto-card-accent"></div>
+        <div class="manifesto-badge">
+          <svg viewBox="0 0 90 90" width="90" height="90">
+            <path id="circle-text-path" d="M 45,45 m -30,0 a 30,30 0 1,1 60,0 a 30,30 0 1,1 -60,0" fill="none"/>
+            <text font-size="8" font-family="DM Sans" font-weight="600" letter-spacing="2" fill="#1a0a12" text-transform="uppercase">
+              <textPath href="#circle-text-path">MARÇO · DIA DA MULHER ·</textPath>
+            </text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PILLARS -->
+<section class="pillars" id="pillars">
+  <div class="container">
+    <p class="section-label reveal" style="color:var(--blush)">Pilares da Luta</p>
+    <h2 class="section-title reveal reveal-delay-1">Causas que <em>unem</em></h2>
+    <p class="pillars-intro reveal reveal-delay-2">A luta das mulheres é plural e multifacetada. São muitas as frentes, todas essenciais para a construção de um futuro mais equânime.</p>
+    <div class="pillars-grid">
+      <div class="pillar-card reveal">
+        <div class="pillar-num">01</div>
+        <span class="pillar-icon">⚖️</span>
+        <h3 class="pillar-title">Igualdade de Gênero</h3>
+        <p class="pillar-desc">Direitos iguais, salários iguais e representatividade em todos os espaços de poder e decisão.</p>
+      </div>
+      <div class="pillar-card reveal reveal-delay-1">
+        <div class="pillar-num">02</div>
+        <span class="pillar-icon">🎓</span>
+        <h3 class="pillar-title">Educação &amp; Conhecimento</h3>
+        <p class="pillar-desc">O acesso à educação é a chave que abre todas as outras portas. Toda menina merece aprender.</p>
+      </div>
+      <div class="pillar-card reveal reveal-delay-2">
+        <div class="pillar-num">03</div>
+        <span class="pillar-icon">🛡️</span>
+        <h3 class="pillar-title">Fim da Violência</h3>
+        <p class="pillar-desc">Nenhuma forma de violência é aceitável. Lutamos por um mundo seguro para todas as mulheres.</p>
+      </div>
+      <div class="pillar-card reveal reveal-delay-3">
+        <div class="pillar-num">04</div>
+        <span class="pillar-icon">💼</span>
+        <h3 class="pillar-title">Autonomia Econômica</h3>
+        <p class="pillar-desc">Independência financeira é liberdade. Mulheres devem ter pleno acesso ao mercado de trabalho.</p>
+      </div>
+      <div class="pillar-card reveal reveal-delay-1">
+        <div class="pillar-num">05</div>
+        <span class="pillar-icon">🌿</span>
+        <h3 class="pillar-title">Saúde Integral</h3>
+        <p class="pillar-desc">Saúde física, mental e reprodutiva como direito fundamental — não como privilégio.</p>
+      </div>
+      <div class="pillar-card reveal reveal-delay-2">
+        <div class="pillar-num">06</div>
+        <span class="pillar-icon">🤝</span>
+        <h3 class="pillar-title">Sororidade</h3>
+        <p class="pillar-desc">Mulheres que apoiam mulheres constroem redes de afeto e resistência que mudam o mundo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTES -->
+<section class="quotes-section" id="quotes">
+  <div class="container">
+    <p class="section-label reveal">Palavras que Inspiram</p>
+    <h2 class="section-title reveal reveal-delay-1">Vozes <em>inesquecíveis</em></h2>
+    <div class="quotes-grid">
+      <div class="quote-card reveal">
+        <span class="quote-mark">"</span>
+        <p class="quote-text">Ninguém nasce mulher: torna-se mulher.</p>
+        <p class="quote-author">Simone de Beauvoir</p>
+      </div>
+      <div class="quote-card reveal reveal-delay-1">
+        <span class="quote-mark">"</span>
+        <p class="quote-text">Não estou livre enquanto outra mulher não for livre, mesmo que as correntes dela sejam muito diferentes das minhas.</p>
+        <p class="quote-author">Audre Lorde</p>
+      </div>
+      <div class="quote-card reveal reveal-delay-2">
+        <span class="quote-mark">"</span>
+        <p class="quote-text">Uma mulher com voz é, por definição, uma mulher forte.</p>
+        <p class="quote-author">Melinda Gates</p>
+      </div>
+      <div class="quote-card reveal reveal-delay-3">
+        <span class="quote-mark">"</span>
+        <p class="quote-text">Sou produto de cada mulher que veio antes de mim, e espero ser o ombro em que as que vierem depois vão se apoiar.</p>
+        <p class="quote-author">Michelle Obama</p>
+      </div>
+      <div class="quote-card reveal reveal-delay-1">
+        <span class="quote-mark">"</span>
+        <p class="quote-text">Você pode cortar todas as flores, mas não pode impedir a primavera de chegar.</p>
+        <p class="quote-author">Pablo Neruda (para as mulheres)</p>
+      </div>
+      <div class="quote-card reveal reveal-delay-2">
+        <span class="quote-mark">"</span>
+        <p class="quote-text">Feminismo é a crença radical de que mulheres são pessoas.</p>
+        <p class="quote-author">Cheris Kramarae</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats" id="stats">
+  <div class="container">
+    <p class="section-label reveal">Em Números</p>
+    <h2 class="section-title reveal reveal-delay-1">A realidade que <em>precisamos</em> mudar</h2>
+    <div class="stats-grid">
+      <div class="stat-item reveal">
+        <div class="stat-value" data-target="3.9" data-float="true">0</div>
+        <div class="stat-line"></div>
+        <p class="stat-label">bilhões de mulheres no mundo</p>
+      </div>
+      <div class="stat-item reveal reveal-delay-1">
+        <div class="stat-value" data-target="77">0</div>
+        <div class="stat-line"></div>
+        <p class="stat-label">% do salário masculino recebido pelas mulheres</p>
+      </div>
+      <div class="stat-item reveal reveal-delay-2">
+        <div class="stat-value" data-target="1">0</div>
+        <div class="stat-line"></div>
+        <p class="stat-label">em cada 3 mulheres sofre violência</p>
+      </div>
+      <div class="stat-item reveal reveal-delay-3">
+        <div class="stat-value" data-target="140">0</div>
+        <div class="stat-line"></div>
+        <p class="stat-label">países com leis discriminatórias</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INSPIRE -->
+<section class="inspire" id="inspire">
+  <div class="container">
+    <p class="section-label reveal" style="color:var(--blush)">Que Nos Inspiram</p>
+    <h2 class="section-title reveal reveal-delay-1">Mulheres que <em>moldaram</em> o mundo</h2>
+    <p class="inspire-intro reveal reveal-delay-2">Da ciência à arte, da política à literatura — elas estiveram aqui, lutaram e transformaram.</p>
+    <div class="names-mosaic reveal reveal-delay-2">
+      <span class="name-tag">Marie Curie</span>
+      <span class="name-tag">Rosa Parks</span>
+      <span class="name-tag">Malala Yousafzai</span>
+      <span class="name-tag">Frida Kahlo</span>
+      <span class="name-tag">Clarice Lispector</span>
+      <span class="name-tag">Simone de Beauvoir</span>
+      <span class="name-tag">Cora Coralina</span>
+      <span class="name-tag">Chimamanda Ngozi</span>
+      <span class="name-tag">Toni Morrison</span>
+      <span class="name-tag">Ada Lovelace</span>
+      <span class="name-tag">Angela Davis</span>
+      <span class="name-tag">Ruth Bader Ginsburg</span>
+      <span class="name-tag">Dandara dos Palmares</span>
+      <span class="name-tag">Nísia Floresta</span>
+      <span class="name-tag">Bertha Lutz</span>
+      <span class="name-tag">Carolina de Jesus</span>
+      <span class="name-tag">Virginia Woolf</span>
+      <span class="name-tag">Harriet Tubman</span>
+      <span class="name-tag">Amelia Earhart</span>
+      <span class="name-tag">Wangari Maathai</span>
+    </div>
+  </div>
+</section>
+
+<!-- MESSAGE -->
+<section class="message-section" id="message">
+  <p class="msg-label">Dia 8 de Março</p>
+  <h2 class="msg-title">Toda mulher merece um mundo <em>digno</em> do seu valor.</h2>
+  <p class="msg-body">Hoje celebramos, mas não esquecemos que a luta continua. Por cada mulher que ainda espera por justiça, igualdade e liberdade.</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p class="footer-logo">♀ Dia das Mulheres</p>
+  <p class="footer-sub">8 de Março &nbsp;·&nbsp; Feito com <span class="footer-heart">❤</span> para todas as mulheres do mundo</p>
+</footer>
+
+<script>
+  // Floating petals
+  const petalsContainer = document.getElementById('petals');
+  for (let i = 0; i < 14; i++) {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    const size = 8 + Math.random() * 18;
+    const colors = ['#c94070','#f4b8cc','#d4a04a'];
+    const c = colors[Math.floor(Math.random()*colors.length)];
+    p.style.cssText = `left:${Math.random()*100}vw;bottom:-20px;position:absolute;`;
+    p.style.animation = `floatUp ${6 + Math.random()*10}s ease-in infinite`;
+    p.style.animationDelay = `${Math.random()*12}s`;
+    p.innerHTML = `<svg viewBox="0 0 20 20" width="${size}" height="${size}"><ellipse cx="10" cy="10" rx="6" ry="10" fill="${c}" opacity="0.55" transform="rotate(${Math.random()*360} 10 10)"/></svg>`;
+    petalsContainer.appendChild(p);
+  }
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => obs.observe(el));
+
+  // Counter animation
+  const counters = document.querySelectorAll('.stat-value[data-target]');
+  const cObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const el = e.target;
+      const target = parseFloat(el.dataset.target);
+      const isFloat = el.dataset.float === 'true';
+      const duration = 1800;
+      const start = performance.now();
+      const tick = now => {
+        const p = Math.min((now - start) / duration, 1);
+        const ease = 1 - Math.pow(1 - p, 3);
+        const val = target * ease;
+        el.textContent = isFloat ? val.toFixed(1) : Math.round(val);
+        if (p < 1) requestAnimationFrame(tick);
+        else el.textContent = isFloat ? target.toFixed(1) : target;
+      };
+      requestAnimationFrame(tick);
+      cObs.unobserve(el);
+    });
+  }, { threshold: 0.5 });
+  counters.forEach(c => cObs.observe(c));
+</script>
+</body>
+</html>
